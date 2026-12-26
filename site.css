@@ -1,0 +1,1662 @@
+/*
+  1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+  2. Remove default margins and padding
+  3. Reset all borders.
+*/
+
+*,
+::after,
+::before,
+::backdrop,
+::file-selector-button {
+  box-sizing: border-box; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 2 */
+  border: 0 solid; /* 3 */
+}
+
+/*
+  1. Use a consistent sensible line-height in all browsers.
+  2. Prevent adjustments of font size after orientation changes in iOS.
+  3. Use a more readable tab size.
+  4. Use the user's configured `sans` font-family by default.
+  5. Use the user's configured `sans` font-feature-settings by default.
+  6. Use the user's configured `sans` font-variation-settings by default.
+  7. Disable tap highlights on iOS.
+*/
+
+html,
+:host {
+  line-height: 1.5; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  tab-size: 4; /* 3 */
+  font-family: --theme(
+    --default-font-family,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    'Noto Sans',
+    Arial,
+    sans-serif,
+    'Apple Color Emoji',
+    'Segoe UI Emoji',
+    'Segoe UI Symbol',
+    'Noto Color Emoji'
+  ); /* 4 */
+  font-feature-settings: --theme(--default-font-feature-settings, normal); /* 5 */
+  font-variation-settings: --theme(--default-font-variation-settings, normal); /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
+}
+
+/*
+  1. Add the correct height in Firefox.
+  2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+  3. Reset the default border style to a 1px solid border.
+*/
+
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+  Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  -webkit-text-decoration: underline dotted;
+  text-decoration: underline dotted;
+}
+
+/*
+  Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+  Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  -webkit-text-decoration: inherit;
+  text-decoration: inherit;
+}
+
+/*
+  Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+  1. Use the user's configured `mono` font-family by default.
+  2. Use the user's configured `mono` font-feature-settings by default.
+  3. Use the user's configured `mono` font-variation-settings by default.
+  4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: --theme(
+    --default-mono-font-family,
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    'Liberation Mono',
+    'Courier New',
+    monospace
+  ); /* 1 */
+  font-feature-settings: --theme(--default-mono-font-feature-settings, normal); /* 2 */
+  font-variation-settings: --theme(--default-mono-font-variation-settings, normal); /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+  Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+  Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+  1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+  2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+  3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+  Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring:where(:not(iframe)) {
+  outline: auto;
+}
+
+/*
+  Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+  Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+  Make lists unstyled by default.
+*/
+
+ol,
+ul,
+menu {
+  list-style: none;
+}
+
+/*
+  1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+  2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+      This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+  Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/*
+  1. Inherit font styles in all browsers.
+  2. Remove border radius in all browsers.
+  3. Remove background color in all browsers.
+  4. Ensure consistent opacity for disabled states in all browsers.
+*/
+
+button,
+input,
+select,
+optgroup,
+textarea,
+::file-selector-button {
+  font: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  border-radius: 0; /* 2 */
+  background-color: transparent; /* 3 */
+  opacity: 1; /* 4 */
+}
+
+/*
+  Restore default font weight.
+*/
+
+:where(select:is([multiple], [size])) optgroup {
+  font-weight: bolder;
+}
+
+/*
+  Restore indentation.
+*/
+
+:where(select:is([multiple], [size])) optgroup option {
+  padding-inline-start: 20px;
+}
+
+/*
+  Restore space after button.
+*/
+
+::file-selector-button {
+  margin-inline-end: 4px;
+}
+
+/*
+  Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+*/
+
+::placeholder {
+  opacity: 1;
+}
+
+/*
+  Set the default placeholder color to a semi-transparent version of the current text color in browsers that do not
+  crash when using `color-mix(…)` with `currentcolor`. (https://github.com/tailwindlabs/tailwindcss/issues/17194)
+*/
+
+@supports (not (-webkit-appearance: -apple-pay-button)) /* Not Safari */ or
+  (contain-intrinsic-size: 1px) /* Safari 17+ */ {
+  ::placeholder {
+    color: color-mix(in oklab, currentcolor 50%, transparent);
+  }
+}
+
+/*
+  Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+  Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+  1. Ensure date/time inputs have the same height when empty in iOS Safari.
+  2. Ensure text alignment can be changed on date/time inputs in iOS Safari.
+*/
+
+::-webkit-date-and-time-value {
+  min-height: 1lh; /* 1 */
+  text-align: inherit; /* 2 */
+}
+
+/*
+  Prevent height from changing on date/time inputs in macOS Safari when the input is set to `display: block`.
+*/
+
+::-webkit-datetime-edit {
+  display: inline-flex;
+}
+
+/*
+  Remove excess padding from pseudo-elements in date/time inputs to ensure consistent height across browsers.
+*/
+
+::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+
+::-webkit-datetime-edit,
+::-webkit-datetime-edit-year-field,
+::-webkit-datetime-edit-month-field,
+::-webkit-datetime-edit-day-field,
+::-webkit-datetime-edit-hour-field,
+::-webkit-datetime-edit-minute-field,
+::-webkit-datetime-edit-second-field,
+::-webkit-datetime-edit-millisecond-field,
+::-webkit-datetime-edit-meridiem-field {
+  padding-block: 0;
+}
+
+/*
+  Center dropdown marker shown on inputs with paired `<datalist>`s in Chrome. (https://github.com/tailwindlabs/tailwindcss/issues/18499)
+*/
+
+::-webkit-calendar-picker-indicator {
+  line-height: 1;
+}
+
+/*
+  Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+  Correct the inability to style the border radius in iOS Safari.
+*/
+
+button,
+input:where([type='button'], [type='reset'], [type='submit']),
+::file-selector-button {
+  appearance: button;
+}
+
+/*
+  Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+  Make elements with the HTML hidden attribute stay hidden by default.
+*/
+
+[hidden]:where(:not([hidden='until-found'])) {
+  display: none !important;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #070918;
+  --card: #101325;
+  --layer: #181b31;
+  --fg: #f6f7ff;
+  --sub: #aeb4cf;
+  --line: #ffffff1a;
+  --violet: #ac96ff;
+  --cyan: #74e7ff;
+  --pink: #ffa1cc;
+  --tint: #8864ff23;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f6ff;
+  --card: #fff;
+  --layer: #eeeaff;
+  --fg: #14122d;
+  --sub: #525473;
+  --line: #17113620;
+  --violet: #6240cc;
+  --cyan: #05728c;
+  --pink: #bb3575;
+  --tint: #8864ff15;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--bg);
+  font:
+    500 15px/1.58 "Plus Jakarta Sans Variable",
+    system-ui,
+    sans-serif;
+  color: var(--fg);
+  margin: 0;
+}
+button,
+a,
+input,
+select,
+textarea,
+summary {
+  font: inherit;
+}
+a,
+button,
+summary,
+select {
+  cursor: pointer;
+}
+button,
+a {
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+a:hover,
+button:hover {
+  color: var(--violet);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+a,
+button {
+  font-weight: 650;
+}
+button,
+.primary,
+.secondary,
+.logo,
+.row,
+.icon,
+.links,
+.kicker,
+.assurance,
+.chips,
+.footlinks,
+.tags,
+.previewNote,
+.compose,
+.check,
+.options button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+button,
+.primary,
+.secondary,
+.icon {
+  justify-content: center;
+}
+button {
+  padding: 8px 10px;
+  border-radius: 11px;
+}
+button:hover {
+  background: var(--tint);
+}
+.primary,
+.secondary {
+  display: inline-flex;
+  padding: 13px 21px;
+  min-height: 47px;
+  border-radius: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+  font-size: 14px;
+}
+.primary {
+  background: linear-gradient(112deg, #7453ff, #9155f8);
+  box-shadow:
+    0 5px 24px #7049ff30,
+    inset 0 1px #ffffff45;
+  color: white;
+}
+.primary:hover {
+  background: linear-gradient(112deg, #845eff, #a06dff);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.secondary {
+  background: color-mix(in srgb, var(--card) 80%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sub) 35%, transparent);
+  color: var(--fg);
+}
+.secondary:hover {
+  background: var(--layer);
+  color: var(--fg);
+}
+.icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  padding: 0;
+  color: var(--sub);
+  flex: none;
+}
+svg.lucide {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  stroke-width: 1.9;
+}
+:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3 {
+  font-weight: 760;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+h1 {
+  font-size: clamp(31px, 3.2vw, 48px);
+}
+h2 {
+  font-size: clamp(23px, 2vw, 31px);
+}
+h3 {
+  font-size: 20px;
+  letter-spacing: -0.022em;
+}
+p {
+  color: var(--sub);
+  line-height: 1.7;
+}
+small {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sub);
+}
+.wrap {
+  width: min(1200px, 88%);
+  margin: auto;
+}
+.end {
+  margin-left: auto;
+}
+.row {
+  gap: 14px;
+}
+.wrapline,
+.chips,
+.tags,
+.footlinks {
+  flex-wrap: wrap;
+}
+.mast {
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 2;
+  background: var(--bg);
+}
+.mast nav {
+  height: 84px;
+  justify-content: space-between;
+}
+.mast .end {
+  margin: 0;
+  gap: 25px;
+}
+.logo {
+  font-weight: 800;
+  font-size: 27px;
+  letter-spacing: -1.3px;
+  gap: 7px;
+  width: max-content;
+}
+.logo:hover {
+  color: var(--fg);
+}
+.links {
+  gap: 36px;
+  margin-left: 5vw;
+  color: var(--sub);
+}
+.links a,
+.mast .end {
+  font-size: 14px;
+}
+.links a {
+  font-weight: 600;
+}
+.mast .primary {
+  padding: 11px 20px;
+  min-height: 43px;
+}
+.mast .icon {
+  border: 1px solid var(--line);
+  width: 37px;
+  height: 37px;
+}
+.menu,
+.bottom {
+  display: none;
+}
+.sky {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 46% 76% at 74% 52%, #5831e33a, transparent),
+    radial-gradient(ellipse at 1% 65%, #222a9c16, transparent 50%);
+}
+.sky:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url(/art/stars.svg) repeat;
+  background-size: 730px;
+  mask-image: linear-gradient(90deg, #0002, transparent 20%, #000);
+}
+.hero {
+  display: grid;
+  grid-template-columns: 48% 52%;
+  align-items: center;
+  position: relative;
+  min-height: clamp(575px, 47vw, 683px);
+}
+.copy {
+  padding: 55px 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.copy a {
+  pointer-events: auto;
+}
+.kicker {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--violet);
+  background: var(--tint);
+  border: 1px solid #a487ff42;
+  border-radius: 30px;
+  padding: 7px 14px;
+  gap: 8px;
+  width: max-content;
+}
+.kicker svg.lucide {
+  width: 16px;
+  height: 16px;
+}
+.hero h1 {
+  font-size: clamp(60px, 5.8vw, 86px);
+  line-height: 1.08;
+  letter-spacing: -0.061em;
+  margin: 23px 0;
+  font-weight: 800;
+}
+.hero em {
+  font-style: normal;
+  background: linear-gradient(104deg, #9e7bff 8%, #997bff 36%, #6dd9ff 98%);
+  background-clip: text;
+  color: transparent;
+  padding-right: 6px;
+}
+.copy p {
+  font-size: clamp(17px, 1.32vw, 20px);
+  line-height: 1.72;
+  max-width: 490px;
+  width: 95%;
+}
+.ctas {
+  margin: 32px 0 20px;
+}
+.ctas a {
+  font-size: 15px;
+  min-height: 55px;
+  padding: 15px 23px;
+}
+.ctas .primary {
+  gap: 18px;
+}
+.ctas .secondary svg {
+  width: 16px;
+}
+.assurance {
+  font-size: 13px;
+  color: var(--sub);
+  gap: 11px;
+}
+.assurance b {
+  width: 3px;
+  height: 3px;
+  background: var(--sub);
+  border-radius: 100%;
+}
+.assurance svg {
+  color: var(--cyan);
+}
+.planet {
+  position: relative;
+  width: 110%;
+  margin-left: -3%;
+  aspect-ratio: 1;
+}
+.planet canvas {
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+  position: absolute;
+  inset: 0;
+}
+.planet canvas:active {
+  cursor: grabbing;
+}
+.portrait {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(145deg, #d7ddff, #ac83ff 42%, #473f91);
+  box-shadow:
+    0 0 0 6px #956dff25,
+    0 3px 25px #8658ffad;
+  pointer-events: none;
+}
+.portrait:nth-child(odd) {
+  background: linear-gradient(155deg, #dbffff, #6feaff 60%, #1e6096);
+  box-shadow:
+    0 0 0 5px #5eefff22,
+    0 5px 22px #3cb3ff80;
+}
+.portrait img {
+  height: 100%;
+  width: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #171832;
+}
+.features,
+.three,
+.two {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.features {
+  position: relative;
+  margin-top: 0;
+}
+.features > a,
+.two > a,
+.box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 21px;
+  padding: 26px;
+  overflow-wrap: anywhere;
+}
+.features > a {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 28px 24px;
+  background: linear-gradient(135deg, var(--layer), var(--card) 80%);
+  font-weight: 500;
+}
+.features > a:hover,
+.two > a:hover {
+  border-color: var(--violet);
+  transform: translateY(-3px);
+}
+.features h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 3px 0 9px;
+}
+.features h3 svg {
+  color: var(--sub);
+  width: 17px;
+}
+.features p {
+  font-size: 14px;
+}
+.tile {
+  display: grid;
+  place-content: center;
+  color: var(--violet);
+  width: 51px;
+  height: 51px;
+  border-radius: 16px;
+  background: var(--tint);
+  flex: none;
+}
+.tile svg.lucide,
+.two > a svg.lucide {
+  width: 26px;
+  height: 26px;
+}
+.features > a:nth-child(2) .tile {
+  background: #00dff81a;
+  color: var(--cyan);
+}
+.features > a:nth-child(3) .tile {
+  color: var(--pink);
+  background: #ff72cb18;
+}
+.section {
+  padding: 105px 0;
+  text-align: center;
+}
+.section > small {
+  color: var(--violet);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.section > h2,
+.article h1 {
+  font-size: clamp(31px, 3.4vw, 50px);
+  margin: 12px auto 48px;
+}
+.three strong {
+  color: var(--violet);
+  font-size: 23px;
+}
+.three div {
+  padding: 0 25px;
+}
+.three h3,
+.two h2 {
+  margin: 14px 0;
+}
+.two {
+  grid-template-columns: 1fr 1fr;
+}
+.two > a {
+  padding: 36px;
+  font-weight: 500;
+}
+.two > a svg {
+  color: var(--cyan);
+}
+.two > a:last-child svg {
+  color: var(--pink);
+}
+.faq,
+.article {
+  max-width: 810px;
+}
+.faq details {
+  border-top: 1px solid var(--line);
+  padding: 21px 0;
+  text-align: left;
+}
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: 650;
+  align-items: center;
+}
+.faq p {
+  margin-top: 16px;
+}
+footer {
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  padding: 50px 0 65px;
+}
+.footlinks {
+  gap: 16px 25px;
+  margin: 24px 0;
+  color: var(--sub);
+}
+.footlinks svg {
+  display: inline;
+}
+.article {
+  padding: 80px 0;
+  min-height: 62vh;
+}
+.article h1 {
+  margin: 30px 0;
+}
+.article p {
+  margin: 24px 0;
+  font-size: 17px;
+}
+.article > a:first-child,
+.article small {
+  color: var(--violet);
+}
+.stack,
+form,
+.options,
+.person,
+.workspace,
+.auth,
+.authPage,
+.side,
+.log,
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.stack,
+.workspace,
+.person,
+.box {
+  min-width: 0;
+}
+.authPage {
+  min-height: 100dvh;
+  align-items: center;
+  padding: 42px 5%;
+  gap: 36px;
+  background:
+    radial-gradient(ellipse at 60% 0, #5e36c53d, transparent 65%),
+    url(/art/stars.svg);
+}
+.auth {
+  width: min(100%, 440px);
+  text-align: center;
+  padding: 36px;
+}
+.auth h2,
+.editor h2 {
+  margin-bottom: 10px;
+}
+.editor {
+  width: min(100%, 610px);
+  margin: 0 auto;
+  padding: 32px;
+}
+.editor small,
+.auth small a,
+.settings a {
+  color: var(--violet);
+}
+.editor progress {
+  accent-color: var(--violet);
+  width: 100%;
+  height: 8px;
+}
+label {
+  font-size: 14px;
+  font-weight: 650;
+  display: grid;
+  gap: 7px;
+  text-align: left;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  min-height: 46px;
+  color: var(--fg);
+  padding: 11px 14px;
+  font-size: 16px;
+  font-weight: 500;
+}
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+.check {
+  text-align: left;
+  color: var(--sub);
+  font-weight: 550;
+  cursor: pointer;
+}
+input[type="checkbox"] {
+  min-height: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--violet);
+  flex: none;
+}
+input[type="color"] {
+  padding: 4px;
+  cursor: pointer;
+}
+input[type="date"] {
+  appearance: none;
+}
+.chips,
+.tags {
+  gap: 8px;
+}
+.chips button,
+.tags span {
+  display: flex;
+  align-items: center;
+  background: var(--layer);
+  color: var(--sub);
+  font-size: 13px;
+  border: 1px solid var(--line);
+  padding: 7px 13px;
+  border-radius: 30px;
+  overflow-wrap: anywhere;
+}
+.tags span {
+  color: var(--violet);
+  padding: 5px 12px;
+}
+.chips button:hover,
+.options button:hover,
+button.on,
+.chips button.on {
+  background: var(--tint);
+  color: var(--violet);
+  border-color: #9563ff72;
+}
+.options button {
+  border: 1px solid var(--line);
+  justify-content: space-between;
+  padding: 15px 18px;
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.file {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+.file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.appShell {
+  min-height: 100vh;
+}
+.side {
+  width: 237px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--card);
+  border-right: 1px solid var(--line);
+  padding: 32px 19px;
+  gap: 7px;
+  overflow: auto;
+}
+.side .logo {
+  margin: 0 auto 32px;
+}
+.side button {
+  justify-content: flex-start;
+  padding: 14px 17px;
+  gap: 15px;
+}
+.side .logout {
+  margin-top: auto;
+}
+.side b,
+.bottom b {
+  background: #8252ee;
+  color: white;
+  border-radius: 20px;
+  font-size: 12px;
+  padding: 1px 6px;
+}
+.workspace {
+  margin: 0 auto 0 237px;
+  gap: 24px;
+  max-width: 1430px;
+  padding: 24px clamp(24px, 4.7vw, 88px) 90px;
+}
+.bar {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+}
+.bar .row {
+  gap: 6px;
+}
+.previewNote {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: var(--sub);
+  font-size: 13px;
+}
+.previewNote a {
+  color: var(--cyan);
+}
+.avatar {
+  width: 68px;
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.avatar img,
+.avatar svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mini .avatar,
+.stack button .avatar {
+  width: 38px;
+}
+.mini {
+  padding: 2px;
+}
+.welcome {
+  background:
+    linear-gradient(118deg, #30216b, #24145299), url(/art/stars.svg), #121638;
+  color: white;
+  padding: 38px;
+}
+.welcome h1 {
+  margin: 12px 0;
+}
+.welcome p,
+.welcome small {
+  color: #d4cdef;
+}
+.welcome .row {
+  margin-top: 26px;
+}
+.welcome .secondary {
+  color: white;
+  background: #ffffff12;
+}
+.workspace > .two {
+  gap: 18px;
+}
+.workspace .box {
+  overflow-wrap: anywhere;
+}
+.empty {
+  padding: 56px 18px;
+  text-align: center;
+}
+.empty svg.lucide {
+  width: 38px;
+  height: 38px;
+  margin: 0 auto 16px;
+  color: var(--violet);
+}
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+.cards.one {
+  grid-template-columns: 1fr;
+  max-width: 590px;
+  margin: auto;
+  width: 100%;
+}
+.person > .row:last-child {
+  gap: 5px;
+  margin-top: auto;
+}
+.person small {
+  color: var(--cyan);
+}
+.person .row h3 {
+  overflow-wrap: anywhere;
+}
+.person .row p {
+  font-size: 14px;
+}
+.danger {
+  color: #ff829c;
+}
+.shade {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: #05051acc;
+  backdrop-filter: blur(7px);
+  padding: 16px;
+}
+.modal {
+  position: relative;
+  max-height: 90dvh;
+  overflow: auto;
+  width: min(500px, 100%);
+}
+.close {
+  margin-left: auto;
+}
+.log {
+  height: 38dvh;
+  overflow-y: auto;
+  border-block: 1px solid var(--line);
+  padding: 14px 0;
+  gap: 10px;
+}
+.bubble {
+  align-self: flex-start;
+  background: var(--layer);
+  border-radius: 14px;
+  padding: 12px 16px;
+  max-width: 86%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.mine {
+  align-self: flex-end;
+  background: var(--tint);
+}
+.bubble small,
+.bubble summary {
+  font-size: 11px;
+  opacity: 0.84;
+}
+.bubble img {
+  max-height: 240px;
+  border-radius: 12px;
+}
+audio {
+  max-width: 100%;
+}
+.compose {
+  flex-direction: row;
+  gap: 8px;
+}
+.compose button {
+  flex: none;
+}
+.contact {
+  justify-content: flex-start;
+}
+.settings {
+  align-items: flex-start;
+}
+.settings a {
+  padding: 10px;
+}
+blockquote {
+  border-left: 3px solid var(--violet);
+  padding: 4px 12px;
+  color: var(--sub);
+}
+.toast,
+.offline {
+  position: fixed;
+  z-index: 50;
+  background: #413078;
+  color: white;
+  border: 1px solid #af99ff80;
+  box-shadow: 0 4px 30px #05051a66;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 16px 22px;
+  border-radius: 16px;
+  width: max-content;
+  max-width: 90%;
+}
+.offline {
+  bottom: auto;
+  top: 6px;
+}
+.searching {
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  50% {
+    transform: rotate(40deg);
+    filter: drop-shadow(0 0 12px #967bff);
+  }
+}
+@media (max-width: 1100px) {
+  .wrap {
+    width: 92%;
+  }
+  .links {
+    gap: 21px;
+    margin: 0;
+  }
+  .features > a {
+    flex-direction: column;
+  }
+  .ctas a {
+    padding: 13px;
+    font-size: 14px;
+  }
+  .side {
+    width: 202px;
+    padding-inline: 12px;
+  }
+  .workspace {
+    margin-left: 202px;
+    padding-inline: 24px;
+  }
+  .hero {
+    min-height: 520px;
+  }
+  .mast .end {
+    gap: 15px;
+  }
+}
+@media (max-width: 900px) {
+  .menu {
+    display: flex;
+  }
+  .links {
+    display: none;
+  }
+  .links.show {
+    display: grid;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 22px 6%;
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+  .hero h1 {
+    font-size: 6.4vw;
+  }
+  .ctas {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ctas a {
+    min-height: 44px;
+  }
+  .features {
+    gap: 10px;
+  }
+  .features > a {
+    padding: 18px;
+  }
+  .side {
+    display: none;
+  }
+  .workspace {
+    margin: 0;
+    padding: 18px 4% 105px;
+    gap: 16px;
+  }
+  .bottom {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    inset-inline: 0;
+    justify-content: space-evenly;
+    background: var(--card);
+    border-top: 1px solid var(--line);
+    padding: 6px 0 max(8px, env(safe-area-inset-bottom));
+    z-index: 3;
+  }
+  .bottom button {
+    flex-direction: column;
+    font-size: 11px;
+    gap: 5px;
+    padding: 7px 5px;
+    position: relative;
+  }
+  .bottom b {
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+  .toast {
+    bottom: 95px;
+  }
+}
+@media (max-width: 720px) {
+  .mast nav {
+    height: 67px;
+  }
+  .mast .end {
+    gap: 9px;
+  }
+  .logo {
+    font-size: 22px;
+    gap: 5px;
+  }
+  .logo img {
+    width: 34px;
+  }
+  .mast .primary {
+    padding: 8px 14px;
+    font-size: 13px;
+    min-height: 37px;
+  }
+  .mast .primary svg,
+  .mast .end > .icon:first-child {
+    display: none;
+  }
+  .mast .login {
+    font-size: 13px;
+  }
+  .mast .icon {
+    border: 0;
+    width: 29px;
+  }
+  .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+  }
+  .copy {
+    padding: 43px 0 0;
+    text-align: center;
+    width: 100%;
+  }
+  .kicker,
+  .copy p {
+    margin: auto;
+  }
+  .kicker {
+    font-size: 12px;
+  }
+  .hero h1 {
+    font-size: clamp(48px, 12vw, 74px);
+    margin: 18px 0;
+  }
+  .copy p {
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 430px;
+  }
+  .ctas,
+  .assurance {
+    justify-content: center;
+  }
+  .ctas {
+    margin: 22px 0 14px;
+  }
+  .ctas a {
+    font-size: 13px;
+    padding: 11px 13px;
+    gap: 7px;
+    min-height: 46px;
+  }
+  .assurance {
+    font-size: 12px;
+  }
+  .planet {
+    width: min(111%, 480px);
+    margin: -4px auto -4px;
+    align-self: center;
+    flex: none;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-left: 0;
+  }
+  .features,
+  .three,
+  .two {
+    grid-template-columns: 1fr;
+  }
+  .features > a {
+    flex-direction: row;
+    padding: 20px;
+    gap: 15px;
+  }
+  .features h3 {
+    font-size: 18px;
+  }
+  .section {
+    padding: 62px 0;
+  }
+  .three {
+    gap: 30px;
+  }
+  .two > a {
+    padding: 24px;
+  }
+  .section > h2 {
+    margin-bottom: 32px;
+  }
+  .box {
+    padding: 17px;
+    border-radius: 17px;
+  }
+  .authPage {
+    padding: 22px 4%;
+  }
+  .auth {
+    padding: 24px;
+  }
+  .filters {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .bottom button {
+    font-size: 10px;
+  }
+  .workspace .row {
+    gap: 7px;
+  }
+  .primary,
+  .secondary {
+    padding: 11px 14px;
+  }
+  .bar h2 {
+    font-size: 22px;
+  }
+  .previewNote {
+    font-size: 11px;
+  }
+  .avatar {
+    width: 54px;
+  }
+  .bubble {
+    max-width: 92%;
+  }
+  .bubble audio {
+    width: 200px;
+  }
+  .log {
+    height: 32dvh;
+  }
+  .workspace .row > button {
+    font-size: 13px;
+  }
+  .welcome {
+    padding: 24px 18px;
+  }
+  .workspace .row button.primary {
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  html {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.map {
+  position: relative;
+  width: 100%;
+  border-radius: 18px;
+  background: radial-gradient(ellipse, #29266a, #0b1029);
+  overflow: hidden;
+}
+.map canvas {
+  width: 100%;
+}
+.map .pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: #42efff;
+  box-shadow: 0 0 14px #42efff;
+}
+.map .pin:hover,
+.map .pin:focus-visible {
+  background: #ffa0d8;
+  z-index: 1;
+  transform: translate(-50%, -50%) scale(1.4);
+}
+
+/* plus-jakarta-sans-cyrillic-ext-wght-normal */
+@font-face {
+  font-family: 'Plus Jakarta Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(/files/plus-jakarta-sans-cyrillic-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+
+/* plus-jakarta-sans-vietnamese-wght-normal */
+@font-face {
+  font-family: 'Plus Jakarta Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(/files/plus-jakarta-sans-vietnamese-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+
+/* plus-jakarta-sans-latin-ext-wght-normal */
+@font-face {
+  font-family: 'Plus Jakarta Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(/files/plus-jakarta-sans-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* plus-jakarta-sans-latin-wght-normal */
+@font-face {
+  font-family: 'Plus Jakarta Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(/files/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}

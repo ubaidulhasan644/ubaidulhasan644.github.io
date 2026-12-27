@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Orbitly Live</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/icons.js"></script>
+    <script defer src="/sky.js"></script>
+    <script defer src="/transport.js"></script><script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong
+          ><svg width="41" height="40" viewBox="0 0 44 40">
+            <defs>
+              <linearGradient id="g" x2="1" y2="1">
+                <stop stop-color="#ffac90" />
+                <stop offset=".5" stop-color="#fa64b7" />
+                <stop offset="1" stop-color="#8557ff" />
+              </linearGradient>
+            </defs>
+            <g transform="rotate(-34 22 20)" fill="none" stroke="url(#g)">
+              <circle cx="22" cy="20" r="13" stroke-width="6" />
+              <ellipse cx="22" cy="20" rx="24" ry="6" stroke-width="2.6" />
+            </g>
+            <circle cx="36" cy="6" r="3" fill="#ff91c4" /></svg
+          >Orbitly</strong
+        >
+        <button class="active" id="live"><i data-lucide="radio"></i>Live</button
+        ><button id="friends"><i data-lucide="users"></i>Connections</button
+        ><button id="safety"><i data-lucide="shield-check"></i>Safety</button
+        ><span class="spacer"></span
+        ><button id="profile" aria-label="Account">
+          <span id="avatar"><i data-lucide="user-round"></i></span
+          ><i data-lucide="chevron-down"></i>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="top">
+        <div>
+          <h1>Orbitly <em>Live</em></h1>
+          <p>Meet someone new, anywhere in the world.</p>
+        </div>
+        <div id="modes">
+          <button id="text">
+            <i data-lucide="message-circle"></i>Text chat</button
+          ><button id="video" class="selected">
+            <i data-lucide="video"></i>Video chat
+          </button>
+        </div>
+      </section>
+      <div class="grid">
+        <div>
+          <div id="scene">
+            <canvas></canvas
+            ><video id="remote" autoplay playsinline hidden></video
+            ><video id="local" muted autoplay playsinline hidden></video>
+            <span class="badge" id="status">Camera preview</span
+            ><button id="full" title="Fullscreen">
+              <i data-lucide="maximize"></i>
+            </button>
+            <div id="center"></div>
+            <div id="tools">
+              <button id="mic" title="Microphone">
+                <i data-lucide="mic-off"></i></button
+              ><button id="cam" title="Camera">
+                <i data-lucide="video-off"></i></button
+              ><button id="flip" title="Switch camera">
+                <i data-lucide="switch-camera"></i>
+              </button>
+            </div>
+          </div>
+          <div id="devices">
+            <label
+              ><i data-lucide="video"></i
+              ><select id="cameras" aria-label="Camera">
+                <option>Default camera</option></select
+              ><i data-lucide="chevron-down"></i></label
+            ><label
+              ><i data-lucide="mic"></i
+              ><select id="mics" aria-label="Microphone">
+                <option>Default microphone</option></select
+              ><i data-lucide="chevron-down"></i
+            ></label>
+          </div>
+          <div id="actions" hidden>
+            <button id="stop">Stop</button
+            ><button id="next">Next <i data-lucide="skip-forward"></i></button
+            ><button id="connect">Connect</button
+            ><button id="report">Report</button
+            ><button id="block">Block</button>
+          </div>
+        </div>
+        <aside id="setup">
+          <h2>
+            <i data-lucide="sliders-horizontal"></i>Match preferences<button
+              id="reset"
+            >
+              Reset
+            </button>
+          </h2>
+          <div id="fields"></div>
+          <button class="primary" id="start"></button
+          ><small
+            ><i data-lucide="shield-check"></i>18+ only · Verified adults</small
+          >
+        </aside>
+        <aside id="chat" hidden>
+          <h2 id="who"></h2>
+          <p id="shared"></p>
+          <div id="log"></div>
+          <button id="starter">Suggest a starter</button>
+          <form id="form">
+            <input
+              id="input"
+              maxlength="800"
+              placeholder="Write a message"
+              required
+            /><button title="Send"><i data-lucide="send"></i></button>
+          </form>
+        </aside>
+      </div>
+      <footer>
+        <i data-lucide="shield-check"></i>
+        <div>
+          <b>Stay safe on Orbitly</b>
+          <p>Keep personal details private. Others may record your chat.</p>
+        </div>
+        <button id="rules">
+          Community guidelines <i data-lucide="arrow-up-right"></i>
+        </button>
+      </footer>
+    </main>
+    <dialog>
+      <button id="closeModal" aria-label="Close">×</button>
+      <article></article>
+    </dialog>
+    <output hidden></output>
+  </body>
+</html>
